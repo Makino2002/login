@@ -1,0 +1,158 @@
+:root {
+  --w: 420px;
+  --h: 560px;
+  --accent: rgba(200, 150, 255, 0.9);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Nền bầu trời */
+#stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #0b0f25, #1e1f3b);
+  z-index: -1; /* nằm dưới card */
+}
+
+/* Container chính */
+.container {
+  width: var(--w);
+  height: var(--h);
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7),
+    inset 0 0 25px rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Khối chứa 2 form ngang cạnh nhau */
+.form-box {
+  width: 200%;
+  height: 100%;
+  display: flex;
+  transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1);
+  will-change: transform;
+}
+
+/* Mỗi form */
+.form {
+  width: 50%;
+  padding: 50px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.form h2 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 25px;
+  text-shadow: 0 2px 5px rgba(200, 150, 255, 0.6);
+  letter-spacing: 1px;
+}
+
+/* Input đồng bộ màu */
+.form input {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 1rem;
+}
+
+.form input::placeholder {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Button đồng bộ màu accent */
+.form button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease, background 0.3s ease;
+}
+.form button:hover {
+  background: rgba(200, 150, 255, 1);
+}
+.form button:active {
+  transform: translateY(1px);
+}
+
+/* Toggle */
+.toggle-box {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.98rem;
+  pointer-events: none;
+}
+.toggle-box p {
+  display: inline-block;
+  pointer-events: auto;
+}
+
+#toggleBtn {
+  margin-left: 8px;
+  cursor: pointer;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+/* Trạng thái slide */
+.container.sign-in .form-box {
+  transform: translateX(0);
+}
+.container.sign-up .form-box {
+  transform: translateX(-50%);
+}
+
+@media (max-width: 480px) {
+  :root {
+    --w: 340px;
+    --h: 620px;
+  }
+  .form h2 {
+    font-size: 1.8rem;
+  }
+  .form {
+    padding: 40px 18px;
+  }
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sign In / Sign Up (Sky Background)</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Canvas nền sao -->
+    <canvas id="stars"></canvas>
+
+    <!-- Card -->
+    <div class="container sign-in" id="container">
+      <div class="form-box">
+        <!-- SIGN IN -->
+        <div class="form sign-in-form">
+          <h2>Sign In</h2>
+          <input type="email" placeholder="Email" required />
+          <input type="password" placeholder="Password" required />
+          <button type="button">Login</button>
+        </div>
+
+        <!-- SIGN UP -->
+        <div class="form sign-up-form">
+          <h2>Sign Up</h2>
+          <input type="text" placeholder="User name" required />
+          <input type="email" placeholder="Email" required />
+          <input type="number" placeholder="Phone number" required />
+          <input type="password" placeholder="Password" required />
+          <button type="button">Register</button>
+        </div>
+      </div>
+
+      <!-- Toggle -->
+      <div class="toggle-box">
+        <p>
+          <span id="toggleText">Don't have an account?</span>
+          <a id="toggleBtn">Sign Up</a>
+        </p>
+      </div>
+    </div>
+    <script src="index.js"></script>
+  </body>
+</html>
